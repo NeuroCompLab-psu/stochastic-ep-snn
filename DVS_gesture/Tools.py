@@ -4,9 +4,6 @@ from scipy import*
 from copy import*
 from tqdm import tqdm
 
-import tonic
-from tonic import DiskCachedDataset
-import tonic.transforms as tonictransforms
 import torchvision.transforms as transforms
 from torch.utils.data import DataLoader
 import torchvision
@@ -436,6 +433,12 @@ def test_conv(net, args, test_loader, optim = 'ep', ts_decay=0.1):
 
 
 def load_dataset_dvsgesture(args):
+    try:
+        import tonic
+        from tonic import DiskCachedDataset
+        import tonic.transforms as tonictransforms
+    except ImportError as exc:
+        raise ImportError("DVS Gesture requires tonic; install it with pip install tonic==1.6.0") from exc
     # sensor_size = tonic.datasets.DVSGesture.sensor_size -- the default for DVSGesture Dataset is (128, 128, 2)
     sensor_size = (32, 32, 2)
     ts = 60

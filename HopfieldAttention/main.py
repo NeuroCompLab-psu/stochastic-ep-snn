@@ -13,13 +13,13 @@ parser.add_argument(
     '--device',
     type=int,
     default=0,
-    help='GPU name to use cuda (default = -1 (no GPU) - other: 0, 1, ...')
+    help='GPU index (default: 0); use -1 for CPU')
 #Architecture settings
 parser.add_argument(
     '--archi',
     type=str,
     default='conv',
-    help='Architecture to be trained: (default = "fc", other: "conv")')
+    help='Architecture to be trained (default: conv; others: fc, att)')
 parser.add_argument(
     '--layersList',
     nargs='+',
@@ -31,7 +31,7 @@ parser.add_argument(
     nargs='+',
     type=int,
     default=[64, 32, 1],
-    help='List of channels for the convolution part (default = [64, 32, 10])')
+    help='List of channels for the convolution part (default: [64, 32, 1])')
 parser.add_argument(
     '--padding',
     type=int,
@@ -70,13 +70,13 @@ parser.add_argument(
     '--activationFun',
     type=str,
     default="hardsigm",
-    help='Activation function (default: hardsigm, others: sigm, tanh)')
+    help='Activation function (default: hardsigm; others: hardtanh, heaviside)')
 parser.add_argument(
     '--T',
     type=int,
     default=150,
     metavar='T',
-    help='Number of time steps in the free phase (default: 50)')
+    help='Number of time steps in the free phase (default: 150)')
 parser.add_argument(
     '--Kmax',
     type=int,
@@ -92,7 +92,7 @@ parser.add_argument(
     '--beta',
     type=float,
     default=0.3,
-    help='nudging parameter (default: 1)')
+    help='nudging parameter (default: 0.3)')
 parser.add_argument(
     '--random_beta',
     type=int,
@@ -107,8 +107,8 @@ parser.add_argument(
 parser.add_argument(
     '--binary_settings',
     type=str,
-    default='bin_W',
-    help='Binary version of EP to use: binary weights only or binary weights + binary activation (default=bin_W, other: bin_W_N')
+    default='bin_W_N',
+    help='Network implementation (default: bin_W_N; other: bin_crn')
 parser.add_argument(
     '--expand_output',
     type=int,
@@ -130,23 +130,23 @@ parser.add_argument(
     '--batchSize',
     type=int,
     default=64,
-    help='Batch size (default=10)')
+    help='Batch size (default: 64)')
 parser.add_argument(
     '--test_batchSize',
     type=int,
     default=512,
-    help='Testing B0atch size (default=512)')
+    help='Test batch size (default: 512)')
 parser.add_argument(
     '--epochs',
     type=int,
     default=2,
     metavar='N',
-help='number of epochs to train (default: 1)')
+help='number of epochs to train (default: 2)')
 parser.add_argument(
     '--seq_len',
     type=int,
     default=128,
-    help='Sequence length in the forward pass (default: 300)')
+    help='Sequence length in the forward pass (default: 128)')
 parser.add_argument(
     '--ts_decay',
     type=float,

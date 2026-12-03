@@ -1,73 +1,100 @@
-# Stochastic Equilibrium Propagation for Spiking Neural Networks
+# StochEP: Stochastic Equilibrium Propagation for Spiking Neural Networks
 
-This repository contains research code for training spiking neural networks (SNNs) with stochastic equilibrium propagation (EP). The method combines probabilistic spiking neurons with EP to support spatially and temporally local learning. The accompanying work studies CIFAR-10, DVS Gesture, and IMDB, alongside MNIST experiments.
+Research code for training spiking convergent recurrent neural networks using stochastic equilibrium propagation (StochEP). The framework combines probabilistic spiking neurons with equilibrium propagation to support spatially and temporally local learning.
+
+**Paper:** Jiaqi Lin, Yi Jiang, and Abhronil Sengupta, *StochEP: Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks*. [arXiv](https://arxiv.org/abs/2511.11320) · [OpenReview](https://openreview.net/forum?id=eAfflo9Uoo)
+
+## Setup
+
+Create a Python environment (Python 3.11 or 3.12) and install the core dependencies from the repository root. For a CPU installation:
+
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+The CPU setup and quick start were checked on Windows with Python 3.12. CUDA, DVS Gesture, and IMDB have not yet been tested with this consolidated setup. For CUDA 12.1 on a compatible Linux or Windows system, replace the CPU index URL with `https://download.pytorch.org/whl/cu121`; the pinned PyTorch, torchvision, and torchtext versions need matching builds. See the [PyTorch installation guide](https://pytorch.org/get-started/previous-versions/) for other platforms and GPU configurations. The root `environment.yml` is the original Linux/CUDA environment export and is provided as a reference, rather than a portable setup.
+
+For DVS Gesture, also install `python -m pip install tonic==1.6.0`. Some platforms may require a C/C++ compiler to build Tonic dependencies. IMDB uses the `torchtext`, `torchdata`, Beautiful Soup, and scikit-learn packages listed in `requirements.txt`.
+
+## Quick start: small MNIST run
+
+From the repository root, run the following CPU smoke test. It trains for one epoch on 64 training and 32 test examples; it checks the pipeline and is **not** a paper-result configuration. MNIST is downloaded on first use.
+
+```bash
+cd "Image classification"
+python main.py --device -1 --dataset mnist --optim ep --archi fc --binary_settings bin_W_N --layersList 784 32 10 --expand_output 1 --T 4 --Kmax 2 --beta 0.5 --lr 0.001 0.001 --batchSize 16 --test_batchSize 16 --epochs 1 --optimizer none --max-train-samples 64 --max-test-samples 32
+```
 
 ## Repository structure
 
-- `Image classification/` — image-classification experiments, including CIFAR-10 and MNIST.
-- `DVS_gesture/` — DVS Gesture experiments.
-- `HopfieldAttention/` — IMDB experiments using an attention-based network.
-- `Best_Results/` — example commands for reported configurations.
+| Path | Purpose |
+| --- | --- |
+| `Image classification/` | MNIST and CIFAR-10 experiments |
+| `DVS_gesture/` | DVS Gesture experiments |
+| `HopfieldAttention/` | IMDB attention experiments |
+| `experiment_commands/` | Training scripts for the experiment configurations |
+| `requirements.txt` | Core Python dependencies |
+| `environment.yml` | Original Linux/CUDA environment export |
 
-Each experiment directory contains its own `main.py`, `Network.py`, and `Tools.py`. Run commands from the corresponding directory so that local imports and dataset paths resolve correctly.
+Each experiment directory has its own `main.py`, `Network.py`, and `Tools.py`. Run a Python entry point from its experiment directory; the scripts in `experiment_commands/` switch to the appropriate directory automatically.
 
-## Environment
+## Run experiments
 
-The code uses Python, PyTorch, torchvision, SciPy, NumPy, and tqdm. The DVS Gesture loader also uses `tonic`; the IMDB pipeline uses `torchtext`, `torchdata`, Beautiful Soup, and scikit-learn. The exported [`environment.yml`](environment.yml) records one Linux/Python 3.11 and CUDA 12.1 environment with package versions. It is platform-specific and may need adaptation, including access to the appropriate PyTorch CUDA wheels. The root `requirements.txt` is an older dependency list; it omits packages used by the current code and should not be treated as a complete environment specification.
-
-A CUDA-capable GPU is recommended for the full experiments. The examples below use GPU 0; adjust `--device` to the GPU available on your system, or use `--device -1` for CPU execution. Full training may be slow. The environment and commands have not been independently tested on a fresh installation.
-
-## Datasets
-
-- **MNIST and CIFAR-10:** the torchvision loaders request downloads when the datasets are not already present.
-- **DVS Gesture:** the code uses `tonic.datasets.DVSGesture` and caches processed events locally.
-- **IMDB:** the preprocessing pipeline uses the torchtext IMDB dataset and GloVe embeddings, and creates a local feature cache. The initial download and preprocessing can take time and disk space.
-
-Datasets, trained model checkpoints, and experiment logs are not included in this repository. Follow the dataset providers' access and usage terms.
-
-## Running experiments
-
-The following examples use configurations from `Best_Results/`. From the repository root, run each in a separate shell, or return to the root before switching experiments.
-
-### MNIST
-
-Run these commands from `Image classification/`. These are the one-hidden-layer, two-hidden-layer, and convolutional configurations previously documented with the project.
+From the repository root, run a script with Bash. `DEVICE` selects the PyTorch GPU index; use `-1` for CPU. The default is GPU 0 if CUDA is available, otherwise CPU. Full runs can take substantial time and memory.
 
 ```bash
-cd "Image classification"
-
-# One hidden layer
-python main.py --device 0 --dataset mnist --optim ep --archi fc --binary_settings bin_W_N --layersList 784 512 100 --expand_output 10 --activationFun hardsigm --T 60 --Kmax 15 --beta 0.75 --random_beta 1 --lambda_decay 0.5 --lr 3e-3 3e-3 --batchSize 4 --test_batchSize 512 --epochs 100 --optimizer none
-
-# Two hidden layers
-python main.py --device 0 --dataset mnist --optim ep --archi fc --binary_settings bin_W_N --layersList 784 512 512 700 --expand_output 70 --activationFun hardsigm --T 60 --Kmax 15 --beta 0.5 --random_beta 1 --lambda_decay 0.5 --lr 2e-2 2e-2 3.5e-1 --batchSize 64 --test_batchSize 512 --epochs 200 --lr-decay --optimizer none
-
-# Convolutional network
-python main.py --device 0 --dataset mnist --optim ep --archi conv --binary_settings bin_crn --layersList 700 --convList 128 64 1 --expand_output 70 --padding 1 --kernelSize 5 --Fpool 3 --activationFun hardsigm --T 150 --Kmax 50 --beta 0.5 --random_beta 1 --lambda_decay 0.5 --lr 5e-4 5e-4 5e-4 --batchSize 16 --test_batchSize 512 --epochs 200 --optimizer adamw
+DEVICE=0 bash experiment_commands/cifar10_conv.sh
+DEVICE=0 bash experiment_commands/dvs_gesture_conv_ts_decay.sh
+DEVICE=0 bash experiment_commands/imdb_attention.sh
+DEVICE=0 bash experiment_commands/mnist_1h.sh
 ```
 
-### CIFAR-10
+Other configurations are in `experiment_commands/`. For the CIFAR-10 Poisson variant, append `--spike_dist poisson` to `cifar10_conv.sh`. The scripts pass extra arguments to `main.py`; for example, append `--epochs 1` for a shorter run. To keep a log, append `2>&1 | tee run.log` to the shell command. These scripts use their documented hyperparameters, but exact reproduction is not guaranteed: saved model checkpoints, original logs, and all random seeds are not included.
 
-```bash
-cd "Image classification"
-python main.py --device 0 --dataset cifar10 --optim ep --archi conv --binary_settings bin_crn --layersList 500 --convList 256 256 128 64 3 --expand_output 50 --padding 2 --kernelSize 5 --Fpool 2 --activationFun hardsigm --T 250 --Kmax 50 --beta 0.15 --random_beta 0 --lambda_decay 0.3 --lr 1e-4 1e-4 1e-4 1e-4 1e-4 --batchSize 100 --test_batchSize 256 --epochs 200 --third_phase --optimizer adamw --lr-decay
+MNIST and CIFAR-10 are downloaded by torchvision. DVS Gesture is loaded and cached by Tonic. The IMDB pipeline downloads IMDB and GloVe data and builds a local feature cache. Initial downloads may require significant time and disk space. Follow each dataset's access and usage terms.
+
+### Key parameters
+
+| Argument | Meaning |
+| --- | --- |
+| `--T` | Number of free-phase time steps. |
+| `--Kmax` | Number of nudged-phase time steps. |
+| `--beta` | Strength of the nudging signal. |
+| `--lambda_decay` | Weight of the new pre-activation in the state update. |
+| `--binary_settings` | Selects the network implementation, such as `bin_W_N` or `bin_crn`. |
+| `--expand_output` | Number of output units assigned to each class. |
+| `--max-train-samples`, `--max-test-samples` | Optional MNIST/CIFAR-10 sample limits for quick checks; omit for full datasets. |
+
+Use `python main.py --help` from an experiment directory for its options.
+
+## Reported results
+
+Test accuracies from [Table 1 of the arXiv preprint](https://arxiv.org/html/2511.11320v2), for the authors' StochEP models. Parentheses give the reported standard deviation; the table caption describes five independent runs. These are paper results, not results newly run from this repository.
+
+| Dataset | Model | Test accuracy (%) |
+| --- | --- | ---: |
+| MNIST | 1FC / 2FC / 2C | 97.46 / 98.05 / 98.99 |
+| CIFAR-10 | 5C (Bernoulli) | 81.33 (0.18) |
+| CIFAR-10 | 5C (Poisson) | 81.73 (0.19) |
+| DVS Gesture | 3C | 89.92 (0.74) |
+| IMDB | 1HA1FC | 80.99 (0.30) |
+
+## Citation
+
+```bibtex
+@misc{lin2025stochep,
+  title         = {StochEP: Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks},
+  author        = {Lin, Jiaqi and Jiang, Yi and Sengupta, Abhronil},
+  year          = {2025},
+  eprint        = {2511.11320},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.ET},
+  url           = {https://arxiv.org/abs/2511.11320}
+}
 ```
-
-### DVS Gesture
-
-```bash
-cd DVS_gesture
-python main.py --device 0 --dataset dvsgesture --optim ep --archi conv --binary_settings bin_crn --layersList 550 --convList 256 128 64 2 --expand_output 50 --padding 1 --kernelSize 5 --Fpool 2 --activationFun hardsigm --T 150 --Kmax 35 --beta 0.25 --random_beta 0 --lambda_decay 0.25 --lr 1e-4 1e-4 1e-4 1e-4 --batchSize 64 --test_batchSize 256 --epochs 200 --optimizer adamw --lr-decay --third_phase
-```
-
-### IMDB
-
-```bash
-cd HopfieldAttention
-python main.py --device 0 --dataset imdb --optim ep --archi att --binary_settings bin_crn --layersList 300 300 200 --expand_output 100 --activationFun hardsigm --T 150 --Kmax 50 --beta 0.5 --random_beta 0 --lambda_decay 0.5 --lr 1e-5 1e-5 1e-5 1e-5 --batchSize 10 --test_batchSize 50 --epochs 200 --optimizer adamw --lr-decay --seq_len 256
-```
-
-The scripts directly under `Best_Results/` provide additional configurations. Run each script from its corresponding experiment directory: use `Image classification/` for MNIST and CIFAR-10, `DVS_gesture/` for DVS Gesture, and `HopfieldAttention/` for IMDB. For example, from `Image classification/`, run `bash ../Best_Results/cifar10_conv.sh`. Adjust the GPU numbers in the scripts for your system; some scripts write logs with `tee`. Because training involves stochastic spiking, results can vary between runs. This repository does not currently provide a tested, pinned setup or all seeds and saved results needed to guarantee exact reproduction.
 
 ## License
 

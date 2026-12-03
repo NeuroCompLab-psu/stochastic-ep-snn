@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Experiment datasets and caches
+/data/
+/DVS_gesture/data/
+/HopfieldAttention/data/

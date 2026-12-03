@@ -18,7 +18,7 @@ parser.add_argument(
     '--archi',
     type=str,
     default='conv',
-    help='Architecture to be trained: (default = "fc", other: "conv")')
+    help='Architecture to be trained (default: conv; other: fc)')
 parser.add_argument(
     '--layersList',
     nargs='+',
@@ -30,7 +30,7 @@ parser.add_argument(
     nargs='+',
     type=int,
     default=[64, 32, 1],
-    help='List of channels for the convolution part (default = [64, 32, 10])')
+    help='List of channels for the convolution part (default: [64, 32, 1])')
 parser.add_argument(
     '--padding',
     type=int,
@@ -69,13 +69,13 @@ parser.add_argument(
     '--activationFun',
     type=str,
     default="hardsigm",
-    help='Activation function (default: hardsigm, others: sigm, tanh)')
+    help='Activation function (default: hardsigm; other: heaviside)')
 parser.add_argument(
     '--T',
     type=int,
     default=150,
     metavar='T',
-    help='Number of time steps in the free phase (default: 50)')
+    help='Number of time steps in the free phase (default: 150)')
 parser.add_argument(
     '--Kmax',
     type=int,
@@ -91,7 +91,7 @@ parser.add_argument(
     '--beta',
     type=float,
     default=0.3,
-    help='nudging parameter (default: 1)')
+    help='nudging parameter (default: 0.3)')
 parser.add_argument(
     '--random_beta',
     type=int,
@@ -106,8 +106,8 @@ parser.add_argument(
 parser.add_argument(
     '--binary_settings',
     type=str,
-    default='bin_W',
-    help='Binary version of EP to use: binary weights only or binary weights + binary activation (default=bin_W, other: bin_W_N')
+    default='bin_W_N',
+    help='Network implementation (default: bin_W_N; other: bin_crn')
 parser.add_argument(
     '--expand_output',
     type=int,
@@ -129,18 +129,18 @@ parser.add_argument(
     '--batchSize',
     type=int,
     default=64,
-    help='Batch size (default=10)')
+    help='Batch size (default: 64)')
 parser.add_argument(
     '--test_batchSize',
     type=int,
     default=512,
-    help='Testing B0atch size (default=512)')
+    help='Test batch size (default: 512)')
 parser.add_argument(
     '--epochs',
     type=int,
     default=2,
     metavar='N',
-help='number of epochs to train (default: 1)')
+help='number of epochs to train (default: 2)')
 parser.add_argument(
     '--ts_decay',
     type=float,
@@ -323,7 +323,7 @@ if __name__ == '__main__':
         for epoch in range(args.epochs):
             net.epoch = epoch
             ave_train_error, single_train_error, train_loss, nb_changes_epoch = train_fc(net, args, train_loader, epoch, optimizer, optim=args.optim)
-            ave_test_error, single_test_error, test_loss = test_fc(net, args, test_loader, optim=args.optim)
+            ave_test_error, single_test_error, test_loss = test_fc(net, args, test_loader)
     
             print(f'Epoch {epoch} Summary')
             print(f'train error: {single_train_error}; test error: {single_test_error}')
