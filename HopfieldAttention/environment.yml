@@ -98,4 +98,3 @@ dependencies:
     - triton==2.3.1
     - typing-extensions==4.15.0
     - urllib3==2.6.3
-prefix: /home/jkl6467/anaconda3/envs/stochrp
