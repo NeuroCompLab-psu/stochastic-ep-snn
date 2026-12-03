@@ -1,0 +1,19 @@
+to execute run
+```
+python main.py
+```
+adjust parameters in the last part of the main.py, 
+where the function `experiment_fashion_eqprop_torch` is called
+To use the pretrained weight, adding (line108)
+```python
+training_states=torch.load(f'./pretrain/train_states_best.pt')
+```
+before the training process.
+
+Architecture used:
+Conv2d(1, 128, kernel_size=(3,3))
+AvgPool2d(2,2)
+Conv2d(128, 256, kernel_size=(3,3))
+AvgPool2d(2,2)
+Linear(_, 120)
+Linear(120, 10)

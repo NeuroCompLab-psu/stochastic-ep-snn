@@ -1,0 +1,21 @@
+to execute run
+```
+python main.py
+```
+adjust parameters in the last part of the main.py, 
+where the function `experiment_cifar10_eqprop_torch` is called
+To use the pretrained weight, adding (line108)
+```python
+training_states = torch.load('./pretrain/bst_state3.pt')
+```
+before the training process.
+
+Architecture used
+Conv2d(1, 32, kernel_size=(3,3))
+Conv2d(32, 32, kernel_size=(3,3))
+AvgPool2d(2,2)
+Conv2d(32, 64, kernel_size=(3,3))
+Conv2d(64, 64, kernel_size=(3,3))
+AvgPool2d(2,2)
+Linear(_, 128)
+Linear(120, 10)
