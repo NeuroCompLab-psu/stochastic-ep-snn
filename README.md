@@ -13,7 +13,7 @@ Each experiment directory contains its own `main.py`, `Network.py`, and `Tools.p
 
 ## Environment
 
-The code uses Python, PyTorch, torchvision, SciPy, NumPy, and tqdm. The DVS Gesture loader also uses `tonic`; the IMDB pipeline uses `torchtext`, `torchdata`, Beautiful Soup, and scikit-learn. The exported [`HopfieldAttention/environment.yml`](HopfieldAttention/environment.yml) records one Linux/Python 3.11 and CUDA 12.1 environment with package versions. It is platform-specific and may need adaptation, including access to the appropriate PyTorch CUDA wheels. The older `requirements.txt` files do not list all dependencies and should not be treated as a complete environment specification.
+The code uses Python, PyTorch, torchvision, SciPy, NumPy, and tqdm. The DVS Gesture loader also uses `tonic`; the IMDB pipeline uses `torchtext`, `torchdata`, Beautiful Soup, and scikit-learn. The exported [`environment.yml`](environment.yml) records one Linux/Python 3.11 and CUDA 12.1 environment with package versions. It is platform-specific and may need adaptation, including access to the appropriate PyTorch CUDA wheels. The root `requirements.txt` is an older dependency list; it omits packages used by the current code and should not be treated as a complete environment specification.
 
 A CUDA-capable GPU is recommended for the full experiments. The examples below use GPU 0; adjust `--device` to the GPU available on your system, or use `--device -1` for CPU execution. Full training may be slow. The environment and commands have not been independently tested on a fresh installation.
 
@@ -28,6 +28,23 @@ Datasets, trained model checkpoints, and experiment logs are not included in thi
 ## Running experiments
 
 The following examples use configurations from `Best_Results/`. From the repository root, run each in a separate shell, or return to the root before switching experiments.
+
+### MNIST
+
+Run these commands from `Image classification/`. These are the one-hidden-layer, two-hidden-layer, and convolutional configurations previously documented with the project.
+
+```bash
+cd "Image classification"
+
+# One hidden layer
+python main.py --device 0 --dataset mnist --optim ep --archi fc --binary_settings bin_W_N --layersList 784 512 100 --expand_output 10 --activationFun hardsigm --T 60 --Kmax 15 --beta 0.75 --random_beta 1 --lambda_decay 0.5 --lr 3e-3 3e-3 --batchSize 4 --test_batchSize 512 --epochs 100 --optimizer none
+
+# Two hidden layers
+python main.py --device 0 --dataset mnist --optim ep --archi fc --binary_settings bin_W_N --layersList 784 512 512 700 --expand_output 70 --activationFun hardsigm --T 60 --Kmax 15 --beta 0.5 --random_beta 1 --lambda_decay 0.5 --lr 2e-2 2e-2 3.5e-1 --batchSize 64 --test_batchSize 512 --epochs 200 --lr-decay --optimizer none
+
+# Convolutional network
+python main.py --device 0 --dataset mnist --optim ep --archi conv --binary_settings bin_crn --layersList 700 --convList 128 64 1 --expand_output 70 --padding 1 --kernelSize 5 --Fpool 3 --activationFun hardsigm --T 150 --Kmax 50 --beta 0.5 --random_beta 1 --lambda_decay 0.5 --lr 5e-4 5e-4 5e-4 --batchSize 16 --test_batchSize 512 --epochs 200 --optimizer adamw
+```
 
 ### CIFAR-10
 
