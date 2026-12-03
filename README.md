@@ -1,8 +1,8 @@
-# StochEP: Stochastic Equilibrium Propagation for Spiking Neural Networks
+# Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks
 
 Research code for training spiking convergent recurrent neural networks using stochastic equilibrium propagation (StochEP). The framework combines probabilistic spiking neurons with equilibrium propagation to support spatially and temporally local learning.
 
-**Paper:** Jiaqi Lin, Yi Jiang, and Abhronil Sengupta, *StochEP: Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks*. [arXiv](https://arxiv.org/abs/2511.11320) · [OpenReview](https://openreview.net/forum?id=eAfflo9Uoo)
+**Paper:** [Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks](https://openreview.net/forum?id=eAfflo9Uoo) (TMLR submission on OpenReview).
 
 ## Setup
 
@@ -70,29 +70,16 @@ MNIST and CIFAR-10 are downloaded by torchvision. DVS Gesture is loaded and cach
 
 Use `python main.py --help` from an experiment directory for its options.
 
-## Reported results
+## Paper and citation
 
-Test accuracies from [Table 1 of the arXiv preprint](https://arxiv.org/html/2511.11320v2), for the authors' StochEP models. Parentheses give the reported standard deviation; the table caption describes five independent runs. These are paper results, not results newly run from this repository.
-
-| Dataset | Model | Test accuracy (%) |
-| --- | --- | ---: |
-| MNIST | 1FC / 2FC / 2C | 97.46 / 98.05 / 98.99 |
-| CIFAR-10 | 5C (Bernoulli) | 81.33 (0.18) |
-| CIFAR-10 | 5C (Poisson) | 81.73 (0.19) |
-| DVS Gesture | 3C | 89.92 (0.74) |
-| IMDB | 1HA1FC | 80.99 (0.30) |
-
-## Citation
+See the [OpenReview paper](https://openreview.net/forum?id=eAfflo9Uoo) for the reported experimental results. This provisional citation identifies the TMLR submission; use the citation exported from its OpenReview record when the author, year, and publication details are available.
 
 ```bibtex
-@misc{lin2025stochep,
-  title         = {StochEP: Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks},
-  author        = {Lin, Jiaqi and Jiang, Yi and Sengupta, Abhronil},
-  year          = {2025},
-  eprint        = {2511.11320},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.ET},
-  url           = {https://arxiv.org/abs/2511.11320}
+@misc{stochep_tmlr,
+  title        = {Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks},
+  howpublished = {OpenReview},
+  note         = {Submitted to Transactions on Machine Learning Research},
+  url          = {https://openreview.net/forum?id=eAfflo9Uoo}
 }
 ```
 
