@@ -1,6 +1,6 @@
 # Stochastic Equilibrium Propagation for Spiking Neural Networks
 
-This repository contains research code for training spiking neural networks (SNNs) with stochastic equilibrium propagation (EP). The method combines probabilistic spiking neurons with EP to support spatially and temporally local learning. The accompanying work studies CIFAR-10, DVS Gesture, and IMDB, alongside MNIST experiments and local-learning baselines.
+This repository contains research code for training spiking neural networks (SNNs) with stochastic equilibrium propagation (EP). The method combines probabilistic spiking neurons with EP to support spatially and temporally local learning. The accompanying work studies CIFAR-10, DVS Gesture, and IMDB, alongside MNIST experiments.
 
 ## Repository structure
 
@@ -8,7 +8,6 @@ This repository contains research code for training spiking neural networks (SNN
 - `DVS_gesture/` — DVS Gesture experiments.
 - `HopfieldAttention/` — IMDB experiments using an attention-based network.
 - `Best_Results/` — example commands for reported configurations.
-- `local-learning-baselines/` — implementations of comparison methods; see their individual READMEs for attribution and setup.
 
 Each experiment directory contains its own `main.py`, `Network.py`, and `Tools.py`. Run commands from the corresponding directory so that local imports and dataset paths resolve correctly.
 
@@ -55,4 +54,4 @@ The scripts directly under `Best_Results/` provide additional configurations. Ru
 
 ## License
 
-The project is distributed under the [MIT License](LICENSE). See the baseline directories for their associated attribution.
+The project is distributed under the [MIT License](LICENSE).
