@@ -51,7 +51,7 @@ cd HopfieldAttention
 python main.py --device 0 --dataset imdb --optim ep --archi att --binary_settings bin_crn --layersList 300 300 200 --expand_output 100 --activationFun hardsigm --T 150 --Kmax 50 --beta 0.5 --random_beta 0 --lambda_decay 0.5 --lr 1e-5 1e-5 1e-5 1e-5 --batchSize 10 --test_batchSize 50 --epochs 200 --optimizer adamw --lr-decay --seq_len 256
 ```
 
-See the scripts in `Best_Results/` for additional MNIST and experiment configurations. Because training involves stochastic spiking, results can vary between runs. This repository does not currently provide a tested, pinned setup or all seeds and saved results needed to guarantee exact reproduction.
+The scripts directly under `Best_Results/` provide additional configurations. Run each script from its corresponding experiment directory: use `Image classification/` for MNIST and CIFAR-10, `DVS_gesture/` for DVS Gesture, and `HopfieldAttention/` for IMDB. For example, from `Image classification/`, run `bash ../Best_Results/cifar10_conv.sh`. Adjust the GPU numbers in the scripts for your system; some scripts write logs with `tee`. Because training involves stochastic spiking, results can vary between runs. This repository does not currently provide a tested, pinned setup or all seeds and saved results needed to guarantee exact reproduction.
 
 ## License
 
