@@ -13,13 +13,10 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`.
-
 The following command runs a small test on GPU 0 using 64 training examples and 32 test examples for one epoch.
 ```bash
 cd "image_tasks"
 python main.py --device 0 --dataset mnist --optim ep --archi fc --binary_settings bin_W_N --layersList 784 32 10 --expand_output 1 --T 4 --Kmax 2 --beta 0.5 --lr 0.001 0.001 --batchSize 16 --test_batchSize 16 --epochs 1 --optimizer none --max-train-samples 64 --max-test-samples 32
-cd ..
 ```
 
 ## Repository structure
