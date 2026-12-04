@@ -1,10 +1,11 @@
-# Core package versions from the project's recorded Python 3.11 environment.
+# Package versions from the project's recorded Python 3.11 environment.
 # Select CPU or CUDA PyTorch wheels using the install command in README.md.
 torch==2.3.1
 torchvision==0.18.1
 torchtext==0.18.0
 torchdata==0.7.1
 portalocker==3.2.0
+tonic==1.6.0
 numpy==1.26.4
 scipy==1.17.0
 scikit-learn==1.8.0

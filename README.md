@@ -6,7 +6,7 @@ Codebase for training spiking convergent recurrent neural networks using stochas
 
 ## Setup
 
-Create a Python environment (Python 3.11 or 3.12) and install the core dependencies from the repository root. For a CPU installation:
+Create a Python environment (Python 3.11 or 3.12) and install the Python dependencies for all four datasets from the repository root. For a CPU installation:
 
 ```bash
 python -m venv .venv
@@ -15,9 +15,9 @@ python -m venv .venv
 python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-The CPU setup and quick start were checked on Windows with Python 3.12. CUDA, DVS Gesture, and IMDB have not yet been tested with this consolidated setup. For CUDA 12.1 on a compatible Linux or Windows system, replace the CPU index URL with `https://download.pytorch.org/whl/cu121`; the pinned PyTorch, torchvision, and torchtext versions need matching builds. See the [PyTorch installation guide](https://pytorch.org/get-started/previous-versions/) for other platforms and GPU configurations. The root `environment.yml` is the original Linux/CUDA environment export and is provided as a reference, rather than a portable setup.
+The MNIST CPU quick start was checked on Windows with Python 3.12 before Tonic was added to the requirements. Installation of the complete requirements, CUDA, and real-data DVS Gesture and IMDB runs have not yet been verified end to end. For CUDA 12.1 on a compatible Linux or Windows system, replace the CPU index URL with `https://download.pytorch.org/whl/cu121`; the pinned PyTorch, torchvision, and torchtext versions need matching builds. See the [PyTorch installation guide](https://pytorch.org/get-started/previous-versions/) for other platforms and GPU configurations. The root `environment.yml` is the original Linux/CUDA environment export and is provided as a reference, rather than a portable setup.
 
-For DVS Gesture, also install `python -m pip install tonic==1.6.0`. Some platforms may require a C/C++ compiler to build Tonic dependencies. IMDB uses the `torchtext`, `torchdata`, Beautiful Soup, and scikit-learn packages listed in `requirements.txt`.
+The requirements include Tonic for DVS Gesture and torchtext, torchdata, Beautiful Soup, and scikit-learn for IMDB. On Windows, installing Tonic may require Microsoft C++ Build Tools to build its `expelliarmus` dependency.
 
 ## Quick start: small MNIST run
 
@@ -36,7 +36,7 @@ python main.py --device -1 --dataset mnist --optim ep --archi fc --binary_settin
 | `DVS_gesture/` | DVS Gesture experiments |
 | `HopfieldAttention/` | IMDB attention experiments |
 | `experiment_commands/` | Training scripts for the experiment configurations |
-| `requirements.txt` | Core Python dependencies |
+| `requirements.txt` | Python dependencies for all datasets |
 | `environment.yml` | Original Linux/CUDA environment export |
 
 Each experiment directory has its own `main.py`, `Network.py`, and `Tools.py`. Run a Python entry point from its experiment directory; the scripts in `experiment_commands/` switch to the appropriate directory automatically.
