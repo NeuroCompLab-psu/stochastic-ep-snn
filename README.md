@@ -4,17 +4,12 @@ This repository contains the code for training spiking convergent recurrent neur
 
 **Paper:** [Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks](https://openreview.net/forum?id=eAfflo9Uoo), accepted by TMLR.
 
-## Setup
-
-Create and activate a virtual environment with Python 3.11 or 3.12, then install the dependencies from the repository root. The following setup uses CUDA 12.1:
-
+## Quick start
+The following setup uses CUDA 12.1 and Python 3.12:
 ```bash
 python -m venv .venv
 python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
 ```
-The root `environment.yml` contains the original Linux/CUDA environment export.
-## Quick start
-
 The following command runs a small test on GPU 0 using 64 training examples and 32 test examples for one epoch.
 ```bash
 cd "Image classification"
@@ -55,8 +50,7 @@ For the CIFAR-10 Poisson variant, pass `--spike_dist poisson` to `cifar10_conv.s
 | `--binary_settings` | Network implementation to use, such as `bin_W_N` or `bin_crn` |
 | `--expand_output` | Number of output units assigned to each class |
 | `--max-train-samples`, `--max-test-samples` | Optional sample limits for quick MNIST or CIFAR-10 checks; omit these to use the full datasets |
-
-For the options available in a particular experiment, run `python main.py --help` from that experiment’s directory.
+Run `python main.py --help` from that experiment’s directory for help.
 
 ## Paper and citation
 
