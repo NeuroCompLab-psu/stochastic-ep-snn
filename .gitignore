@@ -224,5 +224,5 @@ __marimo__/
 
 # Experiment datasets and caches
 /data/
-/DVS_gesture/data/
-/HopfieldAttention/data/
+/dvs_gesture/data/
+/hop_attention/data/
