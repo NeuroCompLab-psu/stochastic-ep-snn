@@ -1,6 +1,6 @@
 # Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks
 
-Codebase for training spiking convergent recurrent neural networks with stochastic equilibrium propagation.
+Codebase for training spiking convergent recurrent neural networks with stochastic Equilibrium Propagation.
 
 **Paper:** [Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks](https://openreview.net/forum?id=eAfflo9Uoo), accepted by TMLR.
 
