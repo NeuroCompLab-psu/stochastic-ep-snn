@@ -1,6 +1,6 @@
 # Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks
 
-Research code for training spiking convergent recurrent neural networks using stochastic equilibrium propagation (StochEP). The framework combines probabilistic spiking neurons with equilibrium propagation to support spatially and temporally local learning.
+Codebase for training spiking convergent recurrent neural networks using stochastic equilibrium propagation (StochEP). The framework combines probabilistic spiking neurons with equilibrium propagation to support spatially and temporally local learning.
 
 **Paper:** [Stochastic Equilibrium Propagation for Spiking Convergent Recurrent Neural Networks](https://openreview.net/forum?id=eAfflo9Uoo) (TMLR submission on OpenReview).
 
